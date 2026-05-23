@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Task App — Project Scope</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #f5f0e8;
+  --paper: #faf7f2;
+  --ink: #1a1612;
+  --ink2: #3d3530;
+  --muted: #8c7b6e;
+  --border: #ddd5c8;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+  --green: #16a34a;
+  --green-soft: #dcfce7;
+  --blue: #1d4ed8;
+  --blue-soft: #dbeafe;
+  --teal: #0f766e;
+  --teal-soft: #ccfbf1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 2.5rem 1rem 5rem;
+}
+
+/* noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.5;
+}
+
+.container { max-width: 920px; margin: 0 auto; }
+
+/* ── MASTHEAD ── */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0 1.2rem;
+  margin-bottom: 2.5rem;
+  animation: rise 0.5s ease both;
+}
+
+.masthead-left .eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.masthead-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.masthead-left h1 em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.masthead-right {
+  text-align: right;
+  padding-top: 0.25rem;
+}
+
+.masthead-right .tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.masthead-right .meta {
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  animation: rise 0.5s 0.08s ease both;
+}
+
+.stat {
+  flex: 1;
+  padding: 1rem 1.2rem;
+  border-right: 1px solid var(--border);
+  background: white;
+}
+.stat:last-child { border-right: none; }
+
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.stat-l {
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.2rem;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── SECTION ── */
+.section { margin-bottom: 3rem; animation: rise 0.5s ease both; }
+.section:nth-child(3) { animation-delay: 0.1s; }
+.section:nth-child(4) { animation-delay: 0.18s; }
+.section:nth-child(5) { animation-delay: 0.26s; }
+.section:nth-child(6) { animation-delay: 0.34s; }
+.section:nth-child(7) { animation-delay: 0.42s; }
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.section-label .num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  color: white;
+  background: var(--ink2);
+  border-radius: 2px;
+  padding: 2px 7px;
+}
+
+.section-label h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+hr.rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin-bottom: 1.2rem;
+}
+
+/* ── PHASE ACCORDION ── */
+.phase {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 0.6rem;
+  background: white;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.phase:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+.phase-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ph-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ph-name {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  flex: 1;
+  color: var(--ink);
+}
+
+.ph-dur {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.ph-arrow {
+  color: var(--muted);
+  font-size: 0.65rem;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.phase.open .ph-arrow { transform: rotate(180deg); }
+
+.phase-body {
+  display: none;
+  padding: 0 1.1rem 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.phase.open .phase-body { display: block; }
+
+.task-list {
+  list-style: none;
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.task-list li {
+  font-size: 0.8rem;
+  color: var(--ink2);
+  padding-left: 1.2rem;
+  position: relative;
+  line-height: 1.55;
+}
+
+.task-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.subtag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ── COMPLEXITY FLAG ── */
+.complexity-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.c-dots { display: flex; gap: 3px; }
+.c-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.c-dot.filled { background: var(--amber); }
+
+/* ── DEPENDENCY FLOW ── */
+.dep-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  overflow-x: auto;
+}
+
+.dep-grid {
+  display: grid;
+  grid-template-columns: auto 28px auto 28px auto 28px auto 28px auto 28px auto;
+  align-items: center;
+  gap: 0;
+  min-width: 600px;
+}
+
+.dep-node {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.7rem;
+  font-family: 'IBM Plex Mono', monospace;
+  text-align: center;
+  background: var(--cream);
+  line-height: 1.4;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.dep-node:hover { border-color: var(--amber); background: var(--amber-soft); }
+.dep-node.hi { border-color: var(--ink); background: var(--ink); color: white; }
+
+.dep-arr {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dep-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: stretch;
+}
+
+.dep-note {
+  margin-top: 1rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  line-height: 1.5;
+}
+
+.dep-note::before {
+  content: '※';
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+/* ── TIMELINE ── */
+.timeline-wrap {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.3rem 1.5rem;
+  overflow-x: auto;
+}
+
+.tl-bar {
+  display: flex;
+  height: 32px;
+  gap: 2px;
+  border-radius: 3px;
+  overflow: hidden;
+  min-width: 480px;
+}
+
+.tl-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: white;
+  border-radius: 2px;
+  padding: 0 4px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  transition: filter 0.2s;
+}
+.tl-seg:hover { filter: brightness(1.1); }
+.tl-seg.dark { color: var(--ink); }
+
+.tl-weeks {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.35rem;
+  min-width: 480px;
+}
+
+.tl-week {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.56rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.tl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.tl-li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.tl-swatch {
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── RISK TABLE ── */
+.risk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.risk-table thead tr {
+  background: var(--cream);
+  border-bottom: 2px solid var(--border);
+}
+
+.risk-table th {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.risk-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.risk-table tr:last-child td { border-bottom: none; }
+.risk-table tr:hover td { background: #fdf9f4; }
+
+.risk-name { font-weight: 600; color: var(--ink); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill-hi  { background: var(--red-soft);   color: var(--red);   }
+.pill-med { background: var(--amber-soft);  color: var(--amber); }
+.pill-lo  { background: var(--green-soft);  color: var(--green); }
+
+/* ── RECS ── */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.rec {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.1rem 1.1rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.rec:hover { border-color: var(--amber); transform: translateY(-2px); }
+
+.rec-icon { font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+.rec-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.rec-body {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── TECH STACK TABLE ── */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+}
+
+.stack-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+}
+
+.stack-layer {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+}
+
+.stack-tech {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.stack-alt {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+/* ── ANIMATION ── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="eyebrow">Engineering Project Scope · Full-Stack</div>
+      <h1>Task Management<br/><em>Application</em></h1>
+    </div>
+    <div class="masthead-right">
+      <div class="tag">Scoped Document</div>
+      <div class="meta">
+        Phases: 7<br/>
+        Duration: 5–6 wks<br/>
+        Risks: 8 identified<br/>
+        Complexity: High
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Phases</div></div>
+    <div class="stat"><div class="stat-n">5–6w</div><div class="stat-l">Duration</div></div>
+    <div class="stat"><div class="stat-n">8</div><div class="stat-l">Risks</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Parallel Tracks</div></div>
+    <div class="stat"><div class="stat-n">JWT</div><div class="stat-l">Auth Strategy</div></div>
+    <div class="stat"><div class="stat-n">WS</div><div class="stat-l">Real-time</div></div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="section">
+    <div class="section-label">
+      <span class="num">00</span>
+      <h2>Recommended Tech Stack</h2>
+    </div>
+    <hr class="rule"/>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-layer">Frontend</div>
+        <div class="stack-tech">React + Vite</div>
+        <div class="stack-alt">Alt: Next.js (SSR)</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-layer">Backend</div>
+        <div class="stack-tech">Node.js + Express</div>
+        <div class="stack-alt">Alt: Django REST</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-layer">Database</div>
+        <div class="stack-tech">PostgreSQL (Supabase)</div>
+        <div class="stack-alt">Alt: MongoDB Atlas</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-layer">Auth</div>
+        <div class="stack-tech">JWT + bcrypt</div>
+        <div class="stack-alt">Alt: Auth0 / Supabase Auth</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-layer">Real-time</div>
+        <div class="stack-tech">Socket.io</div>
+        <div class="stack-alt">Alt: Supabase Realtime</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-layer">Deployment</div>
+        <div class="stack-tech">Vercel + Render</div>
+        <div class="stack-alt">Alt: Railway, Fly.io</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="section">
+    <div class="section-label">
+      <span class="num">01</span>
+      <h2>Phase Breakdown</h2>
+    </div>
+    <hr class="rule"/>
+
+    <!-- P1 -->
+    <div class="phase open">
+      <div class="phase-head" onclick="toggle(this)">
+        <span class="ph-badge" style="background:#e5e7eb;color:#374151;">P1</span>
+        <span class="ph-name">Architecture & Planning</span>
+        <span class="ph-dur">3–4 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="phase-body">
+        <ul class="task-list">
+          <li>Define data models: <code>users</code>, <code>tasks</code>, <code>projects</code>, <code>tags</code></li>
+          <li>Design REST API contract — all endpoints, payloads, and status codes before writing a line</li>
+          <li>Plan auth flow: register → login → JWT → refresh token strategy</li>
+          <li>Set up Git monorepo or separate frontend/backend repos</li>
+          <li>Configure ESLint, Prettier, and pre-commit hooks</li>
+        </ul>
+        <div class="complexity-bar">
+          Complexity:
+          <div class="c-dots">
+            <div class="c-dot filled"></div><div class="c-dot"></div><div class="c-dot"></div><div class="c-dot"></div><div class="c-dot"></div>
+          </div>
+          Low — but skipping this phase is the #1 reason projects fail
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="phase">
+      <div class="phase-head" onclick="toggle(this)">
+        <span class="ph-badge" style="background:#dbeafe;color:#1d4ed8;">P2</span>
+        <span class="ph-name">Authentication System</span>
+        <span class="ph-dur">4–5 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="phase-body">
+        <ul class="task-list">
+          <li>Build <code>POST /auth/register</code> and <code>POST /auth/login</code> endpoints</li>
+          <li>Hash passwords with bcrypt (min 12 rounds)</li>
+          <li>Issue JWT access tokens (15m expiry) + refresh tokens (7d, stored in httpOnly cookie)</li>
+          <li>Build auth middleware to protect task routes</li>
+          <li>Frontend: Login + Register pages, token storage, Axios interceptor for auto-refresh</li>
+          <li>Test all edge cases: wrong password, expired token, duplicate email</li>
+          <li><strong>Optional shortcut:</strong> Use Supabase Auth to skip this entire phase <span class="subtag" style="background:#dcfce7;color:#16a34a;">shortcut</span></li>
+        </ul>
+        <div class="complexity-bar">
+          Complexity:
+          <div class="c-dots">
+            <div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot"></div>
+          </div>
+          High — auth bugs are security bugs; test thoroughly
+        </div>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="phase">
+      <div class="phase-head" onclick="toggle(this)">
+        <span class="ph-badge" style="background:#d1fae5;color:#065f46;">P3</span>
+        <span class="ph-name">Core CRUD API</span>
+        <span class="ph-dur">4–5 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="phase-body">
+        <ul class="task-list">
+          <li><code>GET /tasks</code> — list tasks for authenticated user (with filters: status, due_date, tag)</li>
+          <li><code>POST /tasks</code> — create task with title, description, priority, due date, tags</li>
+          <li><code>PATCH /tasks/:id</code> — update any field, including status changes</li>
+          <li><code>DELETE /tasks/:id</code> — soft delete (add <code>deleted_at</code> column, don't hard delete)</li>
+          <li>Enforce ownership: users can only touch their own tasks</li>
+          <li>Paginate list endpoints from day one — don't add it later</li>
+          <li>Write integration tests with Supertest for all routes</li>
+        </ul>
+        <div class="complexity-bar">
+          Complexity:
+          <div class="c-dots">
+            <div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot"></div><div class="c-dot"></div>
+          </div>
+          Medium — straightforward if API contract was defined in P1
+        </div>
+      </div>
+    </div>
+
+    <!-- P4 -->
+    <div class="phase">
+      <div class="phase-head" onclick="toggle(this)">
+        <span class="ph-badge" style="background:#fef3c7;color:#92400e;">P4</span>
+        <span class="ph-name">Frontend UI</span>
+        <span class="ph-dur">1 week</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="phase-body">
+        <ul class="task-list">
+          <li>Dashboard: task list with filter/sort controls (status, priority, due date)</li>
+          <li>Task card component with inline status toggle</li>
+          <li>Create/Edit task modal or drawer — form with validation</li>
+          <li>Kanban board view (columns: To Do / In Progress / Done) <span class="subtag" style="background:#fef3c7;color:#92400e;">optional</span></li>
+          <li>Responsive layout — sidebar collapses to bottom nav on mobile</li>
+          <li>Wire all API calls — replace mock data completely</li>
+          <li>Loading skeletons and empty states for all data-dependent views</li>
+        </ul>
+        <div class="complexity-bar">
+          Complexity:
+          <div class="c-dots">
+            <div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot"></div><div class="c-dot"></div>
+          </div>
+          Medium-high — most user-visible work happens here
+        </div>
+      </div>
+    </div>
+
+    <!-- P5 -->
+    <div class="phase">
+      <div class="phase-head" onclick="toggle(this)">
+        <span class="ph-badge" style="background:#ede9fe;color:#5b21b6;">P5</span>
+        <span class="ph-name">Real-time Updates</span>
+        <span class="ph-dur">3–4 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="phase-body">
+        <ul class="task-list">
+          <li>Set up Socket.io on the backend; authenticate socket connections with JWT</li>
+          <li>Emit <code>task:created</code>, <code>task:updated</code>, <code>task:deleted</code> events after each mutation</li>
+          <li>Frontend: connect socket on login, listen and patch local state without full refetch</li>
+          <li>Handle reconnection gracefully — refetch on reconnect to catch missed events</li>
+          <li><strong>Simpler alternative:</strong> Use Supabase Realtime (PostgreSQL listeners) — no custom socket server needed <span class="subtag" style="background:#dcfce7;color:#16a34a;">shortcut</span></li>
+        </ul>
+        <div class="complexity-bar">
+          Complexity:
+          <div class="c-dots">
+            <div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot"></div>
+          </div>
+          High — the most technically complex phase; treat it as optional for MVP
+        </div>
+      </div>
+    </div>
+
+    <!-- P6 -->
+    <div class="phase">
+      <div class="phase-head" onclick="toggle(this)">
+        <span class="ph-badge" style="background:#ccfbf1;color:#0f766e;">P6</span>
+        <span class="ph-name">Deployment</span>
+        <span class="ph-dur">2–3 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="phase-body">
+        <ul class="task-list">
+          <li>Deploy frontend to Vercel — connect GitHub for automatic preview deploys</li>
+          <li>Deploy backend to Render or Railway (handles WebSocket connections, unlike Vercel)</li>
+          <li>Configure all environment variables on both platforms</li>
+          <li>Update CORS allowed origins to production frontend URL</li>
+          <li>Run DB migrations on production database</li>
+          <li>Smoke-test every feature on the live URL</li>
+        </ul>
+        <div class="complexity-bar">
+          Complexity:
+          <div class="c-dots">
+            <div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot"></div><div class="c-dot"></div><div class="c-dot"></div>
+          </div>
+          Medium — follow-the-checklist work, but easy to miss env vars
+        </div>
+      </div>
+    </div>
+
+    <!-- P7 -->
+    <div class="phase">
+      <div class="phase-head" onclick="toggle(this)">
+        <span class="ph-badge" style="background:#f3f4f6;color:#6b7280;">P7</span>
+        <span class="ph-name">Polish & Hardening</span>
+        <span class="ph-dur">Ongoing</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="phase-body">
+        <ul class="task-list">
+          <li>Rate limiting on auth routes (express-rate-limit)</li>
+          <li>Input sanitization and SQL injection prevention (use parameterized queries)</li>
+          <li>Accessibility audit — keyboard navigation, ARIA labels</li>
+          <li>Lighthouse performance audit — target 90+</li>
+          <li>Add due-date reminder notifications (email or browser push)</li>
+        </ul>
+        <div class="complexity-bar">
+          Complexity:
+          <div class="c-dots">
+            <div class="c-dot filled"></div><div class="c-dot filled"></div><div class="c-dot"></div><div class="c-dot"></div><div class="c-dot"></div>
+          </div>
+          Medium — critical for anything production-quality
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <div class="section-label">
+      <span class="num">02</span>
+      <h2>Visual Timeline</h2>
+    </div>
+    <hr class="rule"/>
+    <div class="timeline-wrap">
+      <div class="tl-bar">
+        <div class="tl-seg" style="flex:3;background:#6b7280;">P1 Plan</div>
+        <div class="tl-seg" style="flex:4;background:#1d4ed8;">P2 Auth</div>
+        <div class="tl-seg" style="flex:4;background:#16a34a;">P3 CRUD API</div>
+        <div class="tl-seg" style="flex:5;background:#d97706;" class="dark">P4 Frontend</div>
+        <div class="tl-seg" style="flex:3;background:#7c3aed;">P5 Realtime</div>
+        <div class="tl-seg" style="flex:2;background:#0f766e;">P6 Deploy</div>
+        <div class="tl-seg" style="flex:3;background:#9ca3af;">P7 Polish</div>
+      </div>
+      <div class="tl-weeks">
+        <div class="tl-week" style="flex:3">Wk 1</div>
+        <div class="tl-week" style="flex:4">Wk 1–2</div>
+        <div class="tl-week" style="flex:4">Wk 2–3</div>
+        <div class="tl-week" style="flex:5">Wk 3–4</div>
+        <div class="tl-week" style="flex:3">Wk 4–5</div>
+        <div class="tl-week" style="flex:2">Wk 5</div>
+        <div class="tl-week" style="flex:3">Wk 5–6</div>
+      </div>
+      <div class="tl-legend">
+        <div class="tl-li"><div class="tl-swatch" style="background:#6b7280"></div>Planning</div>
+        <div class="tl-li"><div class="tl-swatch" style="background:#1d4ed8"></div>Auth</div>
+        <div class="tl-li"><div class="tl-swatch" style="background:#16a34a"></div>CRUD API</div>
+        <div class="tl-li"><div class="tl-swatch" style="background:#d97706"></div>Frontend</div>
+        <div class="tl-li"><div class="tl-swatch" style="background:#7c3aed"></div>Real-time</div>
+        <div class="tl-li"><div class="tl-swatch" style="background:#0f766e"></div>Deployment</div>
+        <div class="tl-li"><div class="tl-swatch" style="background:#9ca3af"></div>Polish</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPENDENCY MAP -->
+  <div class="section">
+    <div class="section-label">
+      <span class="num">03</span>
+      <h2>Dependency Map</h2>
+    </div>
+    <hr class="rule"/>
+    <div class="dep-box">
+      <div class="dep-grid">
+        <div class="dep-node hi">P1<br/>Planning</div>
+        <div class="dep-arr">→</div>
+        <div class="dep-stack">
+          <div class="dep-node">P2 · Auth</div>
+          <div class="dep-node">P4 · Frontend</div>
+        </div>
+        <div class="dep-arr">→</div>
+        <div class="dep-node">P3 · CRUD API</div>
+        <div class="dep-arr">→</div>
+        <div class="dep-node">P5 · Realtime</div>
+        <div class="dep-arr">→</div>
+        <div class="dep-node">P6 · Deploy</div>
+        <div class="dep-arr">→</div>
+        <div class="dep-node">P7 · Polish</div>
+      </div>
+      <div class="dep-note">
+        P2 (Auth) and P4 (Frontend with mock data) can run in parallel after planning.
+        P3 (CRUD API) requires P2 auth middleware to be done first.
+        P5 (Realtime) requires both P3 and P4 to be functional.
+        P6 (Deploy) is the convergence point of all tracks.
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK REGISTER -->
+  <div class="section">
+    <div class="section-label">
+      <span class="num">04</span>
+      <h2>Risk Register</h2>
+    </div>
+    <hr class="rule"/>
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th style="width:28%">Risk</th>
+          <th style="width:10%">Likelihood</th>
+          <th style="width:10%">Impact</th>
+          <th>Mitigation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="risk-name">Insecure auth implementation</span></td>
+          <td><span class="pill pill-med">Medium</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td>Use httpOnly cookies for refresh tokens. Never store JWT in localStorage. Rate-limit login route.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">JWT secret exposed in repo</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td>Use .env from day one. Add .env to .gitignore before first commit. Rotate secrets immediately if leaked.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">WebSocket complexity derailing MVP</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td><span class="pill pill-med">Medium</span></td>
+          <td>Treat P5 as optional. Ship a working app without realtime first, then layer it in.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">CORS blocking API on deploy</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td><span class="pill pill-med">Medium</span></td>
+          <td>Configure CORS per environment using env variables. Test immediately after first deploy.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Missing task ownership check</span></td>
+          <td><span class="pill pill-med">Medium</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td>Every query must filter by <code>user_id = req.user.id</code>. Add an integration test that verifies user A can't access user B's tasks.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">No pagination on task list</span></td>
+          <td><span class="pill pill-med">Medium</span></td>
+          <td><span class="pill pill-med">Medium</span></td>
+          <td>Build pagination into the API from the start. Retrofitting it later breaks the frontend.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Scope creep (calendar, collab, AI)</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td><span class="pill pill-med">Medium</span></td>
+          <td>Maintain a strict MVP list from P1. Everything else goes to a backlog — no exceptions before launch.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Render backend cold starts</span></td>
+          <td><span class="pill pill-hi">High</span></td>
+          <td><span class="pill pill-lo">Low</span></td>
+          <td>Free-tier servers sleep after 15 min idle. Add a loading spinner and keep-alive ping, or upgrade to a paid tier.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+  <div class="section">
+    <div class="section-label">
+      <span class="num">05</span>
+      <h2>Key Recommendations</h2>
+    </div>
+    <hr class="rule"/>
+    <div class="rec-grid">
+      <div class="rec">
+        <div class="rec-icon">🔑</div>
+        <div class="rec-title">Use Supabase Auth</div>
+        <div class="rec-body">Skips the entire auth phase (P2). You get JWT, refresh tokens, email verification, and OAuth for free in minutes.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">⚡</div>
+        <div class="rec-title">Supabase Realtime over Socket.io</div>
+        <div class="rec-body">Listens to PostgreSQL change events directly. No custom socket server to maintain or authenticate separately.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">🧪</div>
+        <div class="rec-title">Test Auth Routes First</div>
+        <div class="rec-body">Write integration tests for login, register, and token refresh before building any task endpoints. Security holes are hardest to fix late.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">📱</div>
+        <div class="rec-title">Mobile-First CSS</div>
+        <div class="rec-body">Build layouts for 375px width first, then expand with media queries. Going the other way is always painful.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">🗂️</div>
+        <div class="rec-title">Soft Delete Tasks</div>
+        <div class="rec-body">Add a <code>deleted_at</code> timestamp instead of hard deleting. Enables undo, audit logs, and saves you from accidental data loss.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">🚢</div>
+        <div class="rec-title">Ship MVP Without Realtime</div>
+        <div class="rec-body">A working task app with auth and CRUD is already valuable. Add WebSockets only after the core is solid and deployed.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(head) {
+  head.closest('.phase').classList.toggle('open');
+}
+</script>
+</body>
+</html>
